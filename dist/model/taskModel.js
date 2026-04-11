@@ -1,16 +1,32 @@
 export default class TaskModel {
-    tasks;
+    tasks = [];
     constructor() {
-        this.tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+        const saved = localStorage.getItem("tasks");
+        if (saved) {
+            this.tasks = JSON.parse(saved);
+        }
+        // to test this, add this static data to the localStorage
+        // [
+        //   { id: "171265", title: "Buy groceries", isCompleted: false },
+        //   { id: "928374", title: "Finish MVC lesson", isCompleted: true },
+        // ]
     }
     save() {
         localStorage.setItem("tasks", JSON.stringify(this.tasks));
     }
     addTask(title) {
-        const newTask = { id: crypto.randomUUID(), title, completed: false };
+        const newTask = { id: crypto.randomUUID(), title, isCompleted: false };
         this.tasks.push(newTask);
         this.save();
         return newTask;
+    }
+    toggleTask(id) {
+        this.tasks = this.tasks.map((task) => task.id === id ? { ...task, isCompleted: !task.isCompleted } : task);
+        this.save();
+    }
+    deleteTask(id) {
+        this.tasks = this.tasks.filter((task) => task.id !== id);
+        this.save();
     }
     getTasks() {
         return this.tasks;

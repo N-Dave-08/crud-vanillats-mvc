@@ -6,12 +6,22 @@ export default class TaskController {
         this.view = view;
         this.onTaskListChanged();
         this.view.bindAddTask(this.handleAddTask.bind(this));
+        this.view.bindToggleTask(this.handleToggleTask.bind(this));
+        this.view.bindDeleteTask(this.handleDeleteTask.bind(this));
     }
     onTaskListChanged() {
-        this.view.render(this.model.getTasks());
+        this.view.renderTasks(this.model.getTasks());
     }
     handleAddTask(title) {
         this.model.addTask(title);
+        this.onTaskListChanged();
+    }
+    handleToggleTask(id) {
+        this.model.toggleTask(id);
+        this.onTaskListChanged();
+    }
+    handleDeleteTask(id) {
+        this.model.deleteTask(id);
         this.onTaskListChanged();
     }
 }

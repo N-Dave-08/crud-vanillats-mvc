@@ -1,10 +1,11 @@
-import type { Task } from "../model/taskModel.js";
+import { Task } from "../model/taskModel.js";
 export default class TaskView {
-    private app;
     private taskList;
-    private input;
+    private inputTask;
     private addButton;
-    render(tasks: Task[]): void;
+    renderTasks(tasks: Task[]): void;
     bindAddTask(handler: Function): void;
+    bindToggleTask(handler: Function): void;
+    bindDeleteTask(handler: Function): void;
 }
 //# sourceMappingURL=taskView.d.ts.map

@@ -1,38 +1,48 @@
-// The Blueprint for a Task object. Using an interface ensures
-// all parts of the app agree on what a "Task" looks like.
 export interface Task {
   id: string;
   title: string;
-  completed: boolean;
+  isCompleted: boolean;
 }
 
 export default class TaskModel {
-  // 'private' means this array cannot be modified from outside this class.
-  // This prevents the View or Controller from accidentally breaking our data.
-  private tasks: Task[];
+  private tasks: Task[] = [];
 
   constructor() {
-    // We attempt to pull saved data.
-    // The '|| "[]"' is a fallback in case localStorage is empty.
-    this.tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+    const saved = localStorage.getItem("tasks");
+    if (saved) {
+      this.tasks = JSON.parse(saved);
+    }
+
+    // to test this, add this static data to the localStorage
+    // [
+    //   { id: "171265", title: "Buy groceries", isCompleted: false },
+    //   { id: "928374", title: "Finish MVC lesson", isCompleted: true },
+    // ]
   }
 
-  // Internal helper method to sync our array with the browser's storage.
   private save() {
     localStorage.setItem("tasks", JSON.stringify(this.tasks));
   }
 
   addTask(title: string) {
-    // crypto.randomUUID() generates a unique string (e.g., "550e8400-e29b...")
-    const newTask: Task = { id: crypto.randomUUID(), title, completed: false };
-
+    const newTask = { id: crypto.randomUUID(), title, isCompleted: false };
     this.tasks.push(newTask);
-    this.save(); // Save to localStorage immediately after adding.
+    this.save();
     return newTask;
   }
 
-  // A 'getter' method so the Controller can read the tasks
-  // without having direct access to the private array.
+  toggleTask(id: string) {
+    this.tasks = this.tasks.map((task) =>
+      task.id === id ? { ...task, isCompleted: !task.isCompleted } : task,
+    );
+    this.save();
+  }
+
+  deleteTask(id: string) {
+    this.tasks = this.tasks.filter((task) => task.id !== id);
+    this.save();
+  }
+
   getTasks() {
     return this.tasks;
   }

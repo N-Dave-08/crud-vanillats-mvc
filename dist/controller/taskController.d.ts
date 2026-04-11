@@ -6,5 +6,7 @@ export default class TaskController {
     constructor(model: TaskModel, view: TaskView);
     onTaskListChanged(): void;
     handleAddTask(title: string): void;
+    handleToggleTask(id: string): void;
+    handleDeleteTask(id: string): void;
 }
 //# sourceMappingURL=taskController.d.ts.map
