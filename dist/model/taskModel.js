@@ -5,31 +5,34 @@ export default class TaskModel {
         if (saved) {
             this.tasks = JSON.parse(saved);
         }
-        // to test this, add this static data to the localStorage
-        // [
-        //   { id: "171265", title: "Buy groceries", isCompleted: false },
-        //   { id: "928374", title: "Finish MVC lesson", isCompleted: true },
-        // ]
     }
     save() {
         localStorage.setItem("tasks", JSON.stringify(this.tasks));
     }
     addTask(title) {
-        const newTask = { id: crypto.randomUUID(), title, isCompleted: false };
+        const newTask = {
+            id: crypto.randomUUID(),
+            title,
+            isCompleted: false,
+        };
         this.tasks.push(newTask);
         this.save();
         return newTask;
     }
+    getTasks() {
+        return this.tasks;
+    }
     toggleTask(id) {
-        this.tasks = this.tasks.map((task) => task.id === id ? { ...task, isCompleted: !task.isCompleted } : task);
+        this.tasks = this.tasks.map((task) => id === task.id ? { ...task, isCompleted: !task.isCompleted } : task);
+        this.save();
+    }
+    updateTaskTitle(id, newTitle) {
+        this.tasks = this.tasks.map((task) => task.id === id ? { ...task, title: newTitle } : task);
         this.save();
     }
     deleteTask(id) {
-        this.tasks = this.tasks.filter((task) => task.id !== id);
+        this.tasks = this.tasks.filter((task) => id !== task.id);
         this.save();
-    }
-    getTasks() {
-        return this.tasks;
     }
 }
 //# sourceMappingURL=taskModel.js.map

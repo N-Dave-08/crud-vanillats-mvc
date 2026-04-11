@@ -5,10 +5,11 @@ export default class TaskView {
     renderTasks(tasks) {
         this.taskList.innerHTML = tasks
             .map((task) => `<li id='${task.id}'>
-              ${task.title}
-              <input type='checkbox' class='toggle-check' ${task.isCompleted ? "checked" : ""}>
-              <button type='button' class='delete-btn' data-id='${task.id}'>x</button>
-            </li>`)
+              <span>${task.title}</span>
+              <input type='checkbox' data-action='completed' ${task.isCompleted ? "checked" : ""}/>
+              <button type='button' data-action='edit'>edit</button>
+              <button type='button' data-action='delete'>x</button>
+          </li>`)
             .join("");
     }
     bindAddTask(handler) {
@@ -22,17 +23,30 @@ export default class TaskView {
     bindToggleTask(handler) {
         this.taskList.addEventListener("change", (e) => {
             const target = e.target;
-            if (target.classList.contains("toggle-check")) {
+            if (target.dataset.action === "completed") {
                 const id = target.parentElement.id;
                 handler(id);
+            }
+        });
+    }
+    bindUpdateTaskTitle(handler) {
+        this.taskList.addEventListener("click", (e) => {
+            const target = e.target;
+            if (target.dataset.action === "edit") {
+                const id = target.parentElement.id;
+                const currentTitle = target.parentElement.querySelector("span").innerText;
+                const newTitle = prompt("Edit task title:", currentTitle);
+                if (newTitle && newTitle.trim() !== "") {
+                    handler(id, newTitle);
+                }
             }
         });
     }
     bindDeleteTask(handler) {
         this.taskList.addEventListener("click", (e) => {
             const target = e.target;
-            if (target.classList.contains("delete-btn")) {
-                const id = target.getAttribute("data-id");
+            if (target.dataset.action === "delete") {
+                const id = target.parentElement.id;
                 handler(id);
             }
         });

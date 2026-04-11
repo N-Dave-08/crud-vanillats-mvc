@@ -7,13 +7,10 @@ export default class TaskModel {
     private tasks;
     constructor();
     private save;
-    addTask(title: string): {
-        id: `${string}-${string}-${string}-${string}-${string}`;
-        title: string;
-        isCompleted: boolean;
-    };
-    toggleTask(id: string): void;
-    deleteTask(id: string): void;
+    addTask(title: string): Task;
     getTasks(): Task[];
+    toggleTask(id: string): void;
+    updateTaskTitle(id: string, newTitle: string): void;
+    deleteTask(id: string): void;
 }
 //# sourceMappingURL=taskModel.d.ts.map

@@ -10,10 +10,11 @@ export default class TaskView {
       .map(
         (task) =>
           `<li id='${task.id}'>
-              ${task.title}
-              <input type='checkbox' class='toggle-check' ${task.isCompleted ? "checked" : ""}>
-              <button type='button' class='delete-btn' data-id='${task.id}'>x</button>
-            </li>`,
+              <span>${task.title}</span>
+              <input type='checkbox' data-action='completed' ${task.isCompleted ? "checked" : ""}/>
+              <button type='button' data-action='edit'>edit</button>
+              <button type='button' data-action='delete'>x</button>
+          </li>`,
       )
       .join("");
   }
@@ -30,9 +31,26 @@ export default class TaskView {
   bindToggleTask(handler: Function) {
     this.taskList.addEventListener("change", (e) => {
       const target = e.target as HTMLElement;
-      if (target.classList.contains("toggle-check")) {
+      if (target.dataset.action === "completed") {
         const id = target.parentElement!.id;
         handler(id);
+      }
+    });
+  }
+
+  bindUpdateTaskTitle(handler: Function) {
+    this.taskList.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement;
+      if (target.dataset.action === "edit") {
+        const id = target.parentElement!.id;
+
+        const currentTitle =
+          target.parentElement!.querySelector("span")!.innerText;
+        const newTitle = prompt("Edit task title:", currentTitle);
+
+        if (newTitle && newTitle.trim() !== "") {
+          handler(id, newTitle);
+        }
       }
     });
   }
@@ -40,8 +58,8 @@ export default class TaskView {
   bindDeleteTask(handler: Function) {
     this.taskList.addEventListener("click", (e) => {
       const target = e.target as HTMLElement;
-      if (target.classList.contains("delete-btn")) {
-        const id = target.getAttribute("data-id")!;
+      if (target.dataset.action === "delete") {
+        const id = target.parentElement!.id;
         handler(id);
       }
     });

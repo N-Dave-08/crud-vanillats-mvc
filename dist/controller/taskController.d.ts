@@ -7,6 +7,7 @@ export default class TaskController {
     onTaskListChanged(): void;
     handleAddTask(title: string): void;
     handleToggleTask(id: string): void;
+    handleUpdateTaskTitle(id: string, newTitle: string): void;
     handleDeleteTask(id: string): void;
 }
 //# sourceMappingURL=taskController.d.ts.map
