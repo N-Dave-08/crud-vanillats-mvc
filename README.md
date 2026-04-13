@@ -148,5 +148,3 @@ This provides a local server that correctly handles ES Module imports.
   Use Live Server to run locally
 
 💡 Simple, fast, and perfect for learning MVC with TypeScript in the browser.
-
----
