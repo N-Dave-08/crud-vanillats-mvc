@@ -52,4 +52,23 @@ export default class TaskModel {
     this.tasks = this.tasks.filter((task) => id !== task.id);
     this.save();
   }
+
+  sortTasks(criteria: "title" | "completed") {
+    if (criteria === "title") {
+      this.tasks.sort((a, b) => a.title.localeCompare(b.title));
+    } else if (criteria === "completed") {
+      this.tasks.sort((a, b) => {
+        const statusDiff = Number(a.isCompleted) - Number(b.isCompleted);
+
+        if (statusDiff == 0) {
+          return a.title.localeCompare(b.title);
+        }
+
+        return statusDiff;
+      });
+    }
+
+    this.save();
+  }
 }
+console.log("thisB".localeCompare("thisA"));

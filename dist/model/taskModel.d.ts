@@ -12,5 +12,6 @@ export default class TaskModel {
     toggleTask(id: string): void;
     updateTaskTitle(id: string, newTitle: string): void;
     deleteTask(id: string): void;
+    sortTasks(criteria: "title" | "completed"): void;
 }
 //# sourceMappingURL=taskModel.d.ts.map

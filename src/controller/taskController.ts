@@ -11,6 +11,7 @@ export default class TaskController {
     this.view.bindToggleTask(this.handleToggleTask.bind(this));
     this.view.bindUpdateTaskTitle(this.handleUpdateTaskTitle.bind(this));
     this.view.bindDeleteTask(this.handleDeleteTask.bind(this));
+    this.view.bindSortTasks(this.handleSortTasks.bind(this));
   }
 
   onTaskListChanged() {
@@ -34,6 +35,11 @@ export default class TaskController {
 
   handleDeleteTask(id: string) {
     this.model.deleteTask(id);
+    this.onTaskListChanged();
+  }
+
+  handleSortTasks(criteria: "title" | "completed") {
+    this.model.sortTasks(criteria);
     this.onTaskListChanged();
   }
 }

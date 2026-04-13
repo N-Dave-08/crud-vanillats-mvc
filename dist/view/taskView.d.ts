@@ -8,5 +8,6 @@ export default class TaskView {
     bindToggleTask(handler: Function): void;
     bindUpdateTaskTitle(handler: Function): void;
     bindDeleteTask(handler: Function): void;
+    bindSortTasks(handler: Function): void;
 }
 //# sourceMappingURL=taskView.d.ts.map

@@ -9,5 +9,6 @@ export default class TaskController {
     handleToggleTask(id: string): void;
     handleUpdateTaskTitle(id: string, newTitle: string): void;
     handleDeleteTask(id: string): void;
+    handleSortTasks(criteria: "title" | "completed"): void;
 }
 //# sourceMappingURL=taskController.d.ts.map

@@ -64,4 +64,15 @@ export default class TaskView {
       }
     });
   }
+
+  bindSortTasks(handler: Function) {
+    document.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement;
+
+      if (target.dataset.action === "sort") {
+        const criteria = target.dataset.type;
+        handler(criteria);
+      }
+    });
+  }
 }
