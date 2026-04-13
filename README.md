@@ -47,15 +47,13 @@ npx tsc --init
 ```json
 {
   "compilerOptions": {
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleResolution": "Node",
-    "rootDir": "./src",
+
+    # only modify these three
+
+    "rootDir": "./ts",
     "outDir": "./js",
-    "strict": true,
-    "skipLibCheck": true,
-    "sourceMap": true,
-    "verbatimModuleSyntax": true
+
+    "verbatimModuleSyntax": false
   }
 }
 ```
