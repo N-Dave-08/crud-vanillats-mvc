@@ -191,15 +191,13 @@ Then replace it with:
 
 {
   "compilerOptions": {
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleResolution": "Node",
+
+    # only modify these three
+
     "rootDir": "./ts",
     "outDir": "./js",
-    "strict": true,
-    "skipLibCheck": true,
-    "sourceMap": true,
-    "verbatimModuleSyntax": true
+
+    "verbatimModuleSyntax": false
   }
 }
 Key Settings Explained
